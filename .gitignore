@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local exports and editor files. Required sample evidence remains tracked.
+outputs/exported_turntable.gif
+outputs/ci_render.png
+outputs/ci_depth.png
+.idea/

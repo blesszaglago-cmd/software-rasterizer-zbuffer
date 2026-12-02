@@ -1,0 +1,44 @@
+{
+  "scene": "teapot",
+  "options": {
+    "width": 640,
+    "height": 480,
+    "shading": "phong",
+    "lights": "both",
+    "backend": "numpy",
+    "cull": true,
+    "perspective_correct": true
+  },
+  "repeats": 3,
+  "warmups_per_backend": 1,
+  "timing_scope": "Complete render; excludes OBJ loading, PNG/GIF encoding, HTTP, and display",
+  "machine": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0"
+  },
+  "backends": {
+    "scalar": {
+      "samples_ms": [
+        297.86184499994306,
+        283.792276999975,
+        276.8682280000121
+      ],
+      "median_ms": 283.792276999975
+    },
+    "numpy": {
+      "samples_ms": [
+        222.01935599991884,
+        221.6486840000016,
+        217.9606130000593
+      ],
+      "median_ms": 221.6486840000016
+    }
+  },
+  "speedup": 1.280369781035889,
+  "images_identical": true,
+  "depth_masks_identical": true,
+  "depth_equal_at_1e_minus_12": true
+}

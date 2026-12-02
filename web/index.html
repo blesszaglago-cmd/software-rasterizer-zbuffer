@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raster Lab | Software Rasterizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230f766e'/%3E%3Cpath d='M20 8 33 31H7Z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">△</span> Raster Lab <span class="brand-divider"></span><span class="brand-sub">Computer graphics</span></div><a class="repo-link" href="https://github.com/blesszaglago-cmd/software-rasterizer-zbuffer" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">BRIEF 15 / RENDERER FROM SCRATCH</p><h1>Software Rasterizer<span>with Z-Buffer</span></h1><p class="intro-copy">Explore how triangles become a shaded image. Change the scene, lighting, and shading to see each calculation at work.</p></div><div class="local-badge"><span></span> Running on this computer</div></div>
+    <div class="workspace">
+      <aside class="controls panel" aria-label="Render controls">
+        <div class="panel-heading"><h2>Scene controls</h2><span class="number-label">01</span></div>
+        <div class="field"><label for="scene">Model or demonstration</label><select id="scene"><option value="teapot">Utah teapot</option><option value="cube">Cube</option><option value="triangle">First triangle</option><option value="overlap">Z-buffer overlap</option><option value="checkerboard">Perspective checkerboard</option><option value="clipping">Near-plane clipping</option></select></div>
+        <div class="field"><label for="obj" class="upload-button">＋ Load your own OBJ <input id="obj" type="file" accept=".obj"></label><button id="clear-obj" class="text-button" hidden>Use built-in scene</button><p id="obj-name" class="field-help"></p></div>
+        <div class="control-divider"></div>
+        <div class="field"><label for="shading">Shading method</label><select id="shading"><option value="flat">Flat</option><option value="gouraud">Gouraud</option><option value="phong" selected>Phong</option></select><p id="shading-help" class="field-help">Lighting calculated at each visible pixel.</p></div>
+        <div class="field"><label for="lights">Lighting</label><select id="lights"><option value="both">Directional + point light</option><option value="directional">Directional light</option><option value="point">Point light</option></select></div>
+        <div class="field"><div class="range-label"><label for="angle">Model rotation</label><output id="angle-value" for="angle">−20°</output></div><input id="angle" type="range" min="-180" max="180" value="-20" step="5"></div>
+        <div class="control-divider"></div>
+        <label class="check"><input id="cull" type="checkbox" checked><span>Back-face culling</span></label>
+        <label class="check"><input id="correct" type="checkbox" checked><span>Perspective correction</span></label>
+        <div class="field backend-field"><label for="backend">Rasterizer</label><select id="backend"><option value="numpy">NumPy / optimised</option><option value="scalar">Python loops / reference</option></select></div>
+        <button id="render" class="button primary">Render scene <span aria-hidden="true">↗</span></button>
+      </aside>
+      <section class="viewport-panel panel" aria-label="Rendered scene">
+        <div class="viewer-toolbar"><div class="tabs" role="group" aria-label="Image view"><button id="color-view" class="tab active" aria-pressed="true">Shaded image</button><button id="depth-view" class="tab" aria-pressed="false">Depth buffer</button></div><span class="resolution">640 × 480</span></div>
+        <div class="image-stage"><img id="rendered" width="640" height="480" alt="Python-rendered Utah teapot" src="/outputs/teapot_phong.png"><div id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-text">Rendering scene</span></div><span class="stage-label">PYTHON + NUMPY · CPU</span></div>
+        <div class="viewer-actions"><p id="scene-help">The historic Utah teapot, rendered from its triangles.</p><div class="action-buttons"><button id="rotate" class="button secondary">↻ Rotate</button><button id="save" class="button secondary">↓ Save PNG</button></div></div>
+        <div class="metrics"><div><span>Render time</span><strong id="time">...</strong></div><div><span>Input triangles</span><strong id="triangles">...</strong></div><div><span>Back faces culled</span><strong id="culled">...</strong></div><div><span>Visible pixels</span><strong id="pixels">...</strong></div></div>
+      </section>
+    </div>
+    <div class="status-row"><p id="status" role="status" aria-live="polite">Starting renderer...</p><button id="export" class="text-button">Export turntable GIF ↗</button></div>
+    <section class="studies" aria-label="Required demonstrations"><div class="section-heading"><div><p class="eyebrow">COMPARE THE RESULTS</p><h2>Three ways to shade a surface.</h2></div><p>The same geometry and lights.<br>Different places to calculate lighting.</p></div><div class="study-grid">
+      <button class="study-card" data-shading="flat"><img src="/outputs/teapot_flat.png" alt="Utah teapot with flat shading" width="640" height="480" loading="lazy"><div><span>01 / FLAT</span><h3>One normal per triangle</h3><p>Each triangle has a constant lighting value.</p></div></button>
+      <button class="study-card" data-shading="gouraud"><img src="/outputs/teapot_gouraud.png" alt="Utah teapot with Gouraud shading" width="640" height="480" loading="lazy"><div><span>02 / GOURAUD</span><h3>Light the vertices</h3><p>Blend vertex lighting across the surface.</p></div></button>
+      <button class="study-card" data-shading="phong"><img src="/outputs/teapot_phong.png" alt="Utah teapot with Phong shading" width="640" height="480" loading="lazy"><div><span>03 / PHONG</span><h3>Light each pixel</h3><p>Interpolate normals, then calculate lighting.</p></div></button>
+    </div></section>
+    <section class="downloads panel"><div><p class="eyebrow">READY TO SHARE</p><h2>Saved demonstrations</h2><p>Open the generated evidence, or export a new view above.</p></div><div class="download-links"><a href="/outputs/turntable.gif" target="_blank">Turntable GIF ↗</a><a href="/outputs/perspective_comparison.png" target="_blank">Perspective comparison ↗</a><a href="/outputs/benchmark.md" target="_blank">Measured performance ↗</a></div></section>
+  </main><footer><span>Software Rasterizer with Z-Buffer</span><span>Geometry, depth, and lighting calculated in Python.</span></footer>
+</body></html>
